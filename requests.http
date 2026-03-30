@@ -1,0 +1,40 @@
+### Teste de Bloqueio (DEVE RETORNAR 403 FORBIDDEN)
+GET http://localhost:8081/tasks
+
+### 1. Criar novo usuário (A Rota Pública)
+POST http://localhost:8081/users
+Content-Type: application/json
+
+{
+  "name": "Mariana Silva",
+  "username": "mariana.silva",
+  "password": "123",
+  "role": "BOSS"
+}
+
+### 2. Fazer Login para pegar o Token (A Rota Pública)
+POST http://localhost:8081/auth/login
+Content-Type: application/json
+
+{
+  "username": "mariana.silva",
+  "password": "123"
+}
+
+### 3. Acessar Rota Protegida usando o Token
+GET http://localhost:8081/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0YXNrbWFuYWdlci1hcGkiLCJzdWIiOiJtYXJpYW5hLnNpbHZhIiwiZXhwIjoxNzc0OTE3MTc1fQ.qRy5c7MzVjOJy2DlPZiw8v8hw2k-RA4tMKa09bfuW5E
+User-Id: 0ff0e48c-80ab-4c28-a636-ee113c6a59d3
+
+### Testando o Erro Elegante (Data no Passado)
+POST http://localhost:8081/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0YXNrbWFuYWdlci1hcGkiLCJzdWIiOiJtYXJpYW5hLnNpbHZhIiwiZXhwIjoxNzc0OTE3MTc1fQ.qRy5c7MzVjOJy2DlPZiw8v8hw2k-RA4tMKa09bfuW5E
+Content-Type: application/json
+
+{
+  "title": "Tarefa de Teste de Erro",
+  "description": "Tentando quebrar a regra da data futura.",
+  "deadline": "1990-01-01T10:00:00",
+  "creatorId": "0ff0e48c-80ab-4c28-a636-ee113c6a59d3",
+  "assigneeId": "0ff0e48c-80ab-4c28-a636-ee113c6a59d3"
+}
